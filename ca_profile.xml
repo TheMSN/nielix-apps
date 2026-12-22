@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>I'm the developer of Nielix, based in Denmark. Nielix is a media server for your own films, series, music, photos and live TV, with apps for Android, Android TV and the web. This repository holds the Unraid template and ready-made compose files for other NAS systems.</Profile>
+  <Icon>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/icon.png</Icon>
+  <WebPage>https://nielix.net</WebPage>
+</CommunityApplications>

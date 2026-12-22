@@ -1,0 +1,37 @@
+# Nielix as a custom app on TrueNAS SCALE 24.10 "Electric Eel" and later (Apps > Discover Apps > Custom App > Install via YAML).
+# The field takes a docker compose file. The older Kubernetes-based apps (22.12 to 24.04) do not take this; see the guide.
+# Create datasets first: for example /mnt/tank/apps/nielix/data (owned by the user below) and your media dataset (read for that user).
+services:
+  nielix:
+    image: ghcr.io/themsn/nielix:0.4.3        # pin a version
+    container_name: nielix
+    # Host network so that discovery (UDP) and DLNA work. Ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp.
+    # TrueNAS' own web interface uses 80/443, so Nielix' default port 8420 does not collide with it.
+    network_mode: host
+    environment:
+      TZ: Europe/Copenhagen                   # CHANGE
+      # TrueNAS' built-in "apps" user is 568:568. Give that user (or a user/group of your own) write on the data dataset and
+      # read on the media dataset (ACL), and put the same numbers here.
+      PUID: "568"
+      PGID: "568"
+      NIELIX_ADDR: ":8420"
+      NIELIX_NAME: Nielix
+      NIELIX_MEDIA_ROOTS: /media
+      NIELIX_INSTALL_SOURCE: truenas
+    volumes:
+      - /mnt/tank/apps/nielix/data:/data      # CHANGE: your pool and dataset
+      - /mnt/tank/media:/media:ro             # CHANGE
+    # Intel/AMD GPU: remove the # below. The gid is the group that owns /dev/dri/renderD128 on the host (`ls -ln /dev/dri`).
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "107"
+    # NVIDIA GPU: install the NVIDIA driver in Apps > Settings > Install NVIDIA Drivers, then remove the # below.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu, video]
+    restart: unless-stopped

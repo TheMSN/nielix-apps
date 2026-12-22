@@ -1,0 +1,31 @@
+# Nielix as a Portainer stack (Stacks > Add stack > Web editor: paste this file).
+# Under "Environment variables" you can set the values below instead of editing the file:
+#   NIELIX_VERSION=0.4.3   TZ=Europe/Copenhagen   PUID=1000   PGID=1000   DATA_DIR=/srv/nielix/data   MEDIA_DIR=/srv/media
+# Portainer replaces ${NAME:-default} with the variable, or with the default after ":-" when it is not set.
+services:
+  nielix:
+    image: ghcr.io/themsn/nielix:${NIELIX_VERSION:-0.4.3}
+    container_name: nielix
+    # Host network: discovery and DLNA work. Ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp.
+    # Without host network (Docker Desktop, or a host where 8420 is taken), delete this line, add
+    #   ports: ["8420:8420"]
+    # and set NIELIX_ADVERTISE_ADDR to the host's address on your network. Discovery does not work then.
+    network_mode: host
+    environment:
+      TZ: ${TZ:-Europe/Copenhagen}
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      NIELIX_ADDR: ":8420"
+      NIELIX_NAME: Nielix
+      NIELIX_MEDIA_ROOTS: /media
+      NIELIX_INSTALL_SOURCE: portainer
+      # NIELIX_ADVERTISE_ADDR: 192.168.0.50:8420
+    volumes:
+      - ${DATA_DIR:-/srv/nielix/data}:/data
+      - ${MEDIA_DIR:-/srv/media}:/media:ro
+    # Hardware transcoding for Intel/AMD: remove the # on the next lines (gid from `getent group render`).
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "105"
+    restart: unless-stopped

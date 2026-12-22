@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>nielix</Name>
+  <Repository>ghcr.io/themsn/nielix:0.4.3</Repository>
+  <Registry>https://github.com/TheMSN/nielix-apps</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/TheMSN/nielix-apps/issues</Support>
+  <Project>https://nielix.net</Project>
+  <Overview>Nielix is a media server for your own films, series, music, photos and live TV, on your own hardware. Nielix is only the player: no content is included. Apps for Android, Android TV and the web. Free to use; some extra features are part of Nielix Premium (see nielix.net). The server uses host networking so phones and TV apps find it by themselves. Ports: 8420/tcp (web and API), 7421/udp (discovery), 7359/udp (Jellyfin-compatible discovery), 8200/tcp (DLNA). Open http://[IP]:8420/admin/ to set it up. Hardware transcoding: Intel/AMD through /dev/dri (optional field below), NVIDIA through the Nvidia-Driver plugin (optional fields below).</Overview>
+  <Category>MediaServer:Video MediaServer:Music MediaServer:Photos</Category>
+  <WebUI>http://[IP]:[PORT:8420]/admin/</WebUI>
+  <Icon>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <ReadMe>https://nielix.net/en/docs</ReadMe>
+  <Licence>Proprietary, free to use (see https://nielix.net)</Licence>
+  <Config Name="Web port" Target="NIELIX_ADDR" Default=":8420" Mode="" Description="Address and port the server listens on. Keep :8420 unless that port is taken on your Unraid server (then for example :8421). With host networking the port is used directly." Type="Variable" Display="always" Required="true" Mask="false">:8420</Config>
+  <Config Name="Data (appdata)" Target="/data" Default="/mnt/user/appdata/nielix" Mode="rw" Description="Database, keys, images and backups. Keep it on the cache or an SSD pool, and back it up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/nielix</Config>
+  <Config Name="Media" Target="/media" Default="/mnt/user/media" Mode="ro" Description="Your films, series and music. Read-only: Nielix never changes your files. Add more paths with the button below if you keep media in several shares (and list them in Media roots)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+  <Config Name="Media roots" Target="NIELIX_MEDIA_ROOTS" Default="/media" Mode="" Description="The folders inside the container that the setup guide may choose libraries from, separated by comma. Add every extra media path you map above." Type="Variable" Display="always" Required="true" Mask="false">/media</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id the server runs as. 99 is Unraid's user nobody." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id the server runs as. 100 is Unraid's group users." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="Time zone" Target="TZ" Default="Europe/Copenhagen" Mode="" Description="Your time zone, so that times and scheduled jobs are right." Type="Variable" Display="advanced" Required="false" Mask="false">Europe/Copenhagen</Config>
+  <Config Name="Server name" Target="NIELIX_NAME" Default="Nielix" Mode="" Description="The name the apps show." Type="Variable" Display="advanced" Required="false" Mask="false">Nielix</Config>
+  <Config Name="Advertised address (optional)" Target="NIELIX_ADVERTISE_ADDR" Default="" Mode="" Description="Only if the QR code shows a wrong address (for example when you use a custom network instead of host). Format: 192.168.0.50:8420. Leave empty normally." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Transcoding method (optional)" Target="NIELIX_HWACCEL" Default="auto" Mode="" Description="auto, vaapi, qsv, nvenc or none. Auto picks VAAPI when /dev/dri is mapped, otherwise NVENC if an NVIDIA card is given to the container." Type="Variable" Display="advanced" Required="false" Mask="false">auto</Config>
+  <Config Name="Intel/AMD GPU (optional)" Target="/dev/dri" Default="" Mode="" Description="Hardware transcoding with an Intel or AMD GPU (VAAPI/QSV). Set the value to /dev/dri to use it; leave empty without a GPU. The server runs as the group users, which can use /dev/dri on Unraid." Type="Device" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="NVIDIA GPU id (optional)" Target="NVIDIA_VISIBLE_DEVICES" Default="" Mode="" Description="Hardware transcoding with an NVIDIA GPU. Needs the Nvidia-Driver plugin from Community Applications. Paste your GPU's UUID (Nvidia-Driver plugin page, GPU-xxxxxxxx-...) AND add --runtime=nvidia to Extra Parameters (Advanced View, top of this form). Leave empty without an NVIDIA GPU." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="NVIDIA capabilities (optional)" Target="NVIDIA_DRIVER_CAPABILITIES" Default="compute,video,utility" Mode="" Description="Only used together with the NVIDIA GPU id above. Keep the default." Type="Variable" Display="advanced" Required="false" Mask="false">compute,video,utility</Config>
+  <Config Name="Install source" Target="NIELIX_INSTALL_SOURCE" Default="unraid" Mode="" Description="Tells Nielix it was installed from Unraid Community Applications. Only sent if you allow anonymous statistics in the setup guide. You can leave it as it is." Type="Variable" Display="advanced-hide" Required="false" Mask="false">unraid</Config>
+</Container>

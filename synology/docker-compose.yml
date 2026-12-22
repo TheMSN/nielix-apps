@@ -1,0 +1,38 @@
+# Nielix on a Synology NAS with Container Manager (DSM 7.2 and later), as a "Project".
+# DSM: Container Manager > Project > Create > Source: "Create docker-compose.yml" (paste this file), or "Upload" it.
+# Before you start, create the folders in File Station (shared folder "docker"): docker/nielix/data
+# Your media folder (for example /volume1/video) is mounted read-only below.
+#
+# This is the Docker route. There is also a native package (.spk) that needs no Docker: see packaging/synology/README.md.
+services:
+  nielix:
+    # Pin a version (for example 0.4.3) if you want to decide when to update. "latest" follows every release.
+    image: ghcr.io/themsn/nielix:0.4.3
+    container_name: nielix
+    # Host network lets phones and TV apps find the server by themselves (UDP broadcast, mDNS) and lets DLNA/SSDP work.
+    # Ports used on the NAS: 8420/tcp (web and API), 7421/udp (discovery), 7359/udp (Jellyfin-compatible discovery),
+    # 8200/tcp (DLNA media). Container Manager shows no port mapping in this mode; that is normal.
+    # If port 8420 is taken on your NAS, change NIELIX_ADDR below, for example ":8421".
+    network_mode: host
+    environment:
+      TZ: Europe/Copenhagen            # CHANGE: your time zone
+      # Run the server as a DSM user. Find the numbers over SSH with `id <user>`; a normal admin is often 1026:100.
+      # The user must be able to write to the data folder and read the media folder.
+      PUID: "1026"                     # CHANGE
+      PGID: "100"                      # CHANGE
+      NIELIX_ADDR: ":8420"
+      NIELIX_NAME: Nielix
+      NIELIX_MEDIA_ROOTS: /media
+      NIELIX_INSTALL_SOURCE: synology-compose
+      # NIELIX_HWACCEL: auto           # auto, vaapi, qsv, nvenc or none
+    volumes:
+      - /volume1/docker/nielix/data:/data      # CHANGE if needed. Database, keys, images, backups. Back this folder up.
+      - /volume1/video:/media:ro               # CHANGE: your media folder, read-only
+    # Hardware transcoding with Intel (VAAPI/QSV) on models with an Intel GPU (not Ryzen/ARM models).
+    # On DSM the render device is owned by the group "videodriver"; its gid differs per NAS (937 on DSM 7.4 in our test,
+    # check with `ls -ln /dev/dri/renderD128`). Remove the # on the next four lines.
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "937"
+    restart: unless-stopped

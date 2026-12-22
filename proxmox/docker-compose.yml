@@ -1,0 +1,25 @@
+# Nielix in a Proxmox LXC container (or a VM) that runs Docker. See docs/da/43-nas-og-hjemmeservere.md, section Proxmox.
+# The compose file is the same as for any Linux host. The special parts are in the LXC container's configuration on the
+# Proxmox host (nesting for Docker, /dev/dri for the GPU, bind mounts for media), not in this file.
+services:
+  nielix:
+    image: ghcr.io/themsn/nielix:0.4.3
+    container_name: nielix
+    network_mode: host                     # ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp. Give the LXC a bridged network (vmbr0)
+    environment:
+      TZ: Europe/Copenhagen                # CHANGE
+      PUID: "1000"
+      PGID: "1000"
+      NIELIX_ADDR: ":8420"
+      NIELIX_NAME: Nielix
+      NIELIX_MEDIA_ROOTS: /media
+      NIELIX_INSTALL_SOURCE: proxmox
+    volumes:
+      - ./data:/data
+      - /mnt/media:/media:ro               # CHANGE: where the media share is mounted INSIDE the container
+    # GPU passthrough to an LXC container makes /dev/dri visible inside it; then remove the # below.
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "104"
+    restart: unless-stopped
