@@ -3,7 +3,7 @@
 # Create datasets first: for example /mnt/tank/apps/nielix/data (owned by the user below) and your media dataset (read for that user).
 services:
   nielix:
-    image: ghcr.io/themsn/nielix:0.4.3        # pin a version
+    image: ghcr.io/themsn/nielix:0.4.4        # pin a version
     container_name: nielix
     # Host network so that discovery (UDP) and DLNA work. Ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp.
     # TrueNAS' own web interface uses 80/443, so Nielix' default port 8420 does not collide with it.

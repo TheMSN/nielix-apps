@@ -3,7 +3,7 @@
 # Proxmox host (nesting for Docker, /dev/dri for the GPU, bind mounts for media), not in this file.
 services:
   nielix:
-    image: ghcr.io/themsn/nielix:0.4.3
+    image: ghcr.io/themsn/nielix:0.4.4
     container_name: nielix
     network_mode: host                     # ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp. Give the LXC a bridged network (vmbr0)
     environment:

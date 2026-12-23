@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>nielix</Name>
-  <Repository>ghcr.io/themsn/nielix:0.4.3</Repository>
+  <Repository>ghcr.io/themsn/nielix:0.4.4</Repository>
   <Registry>https://github.com/TheMSN/nielix-apps</Registry>
   <Network>host</Network>
   <MyIP/>
@@ -20,6 +20,10 @@
   <DonateText/>
   <DonateLink/>
   <Requires/>
+  <Screenshot>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/screenshots/screenshot-1.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/screenshots/screenshot-2.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/screenshots/screenshot-3.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/TheMSN/nielix-apps/main/screenshots/screenshot-4.png</Screenshot>
   <ReadMe>https://nielix.net/en/docs</ReadMe>
   <Licence>Proprietary, free to use (see https://nielix.net)</Licence>
   <Config Name="Web port" Target="NIELIX_ADDR" Default=":8420" Mode="" Description="Address and port the server listens on. Keep :8420 unless that port is taken on your Unraid server (then for example :8421). With host networking the port is used directly." Type="Variable" Display="always" Required="true" Mask="false">:8420</Config>

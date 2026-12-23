@@ -4,7 +4,7 @@
 # Portainer replaces ${NAME:-default} with the variable, or with the default after ":-" when it is not set.
 services:
   nielix:
-    image: ghcr.io/themsn/nielix:${NIELIX_VERSION:-0.4.3}
+    image: ghcr.io/themsn/nielix:${NIELIX_VERSION:-0.4.4}
     container_name: nielix
     # Host network: discovery and DLNA work. Ports: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp.
     # Without host network (Docker Desktop, or a host where 8420 is taken), delete this line, add

@@ -5,7 +5,7 @@
 services:
   nielix:
     # Pin a version (for example 0.4.3) if you want to decide when to update.
-    image: ghcr.io/themsn/nielix:0.4.3
+    image: ghcr.io/themsn/nielix:0.4.4
     container_name: nielix
     # Host network: phones and TV apps find the server by themselves. Ports used: 8420/tcp, 7421/udp, 7359/udp, 8200/tcp (DLNA).
     # If you would rather use the bridge network, delete the line below, add "ports:" for 8420 (and the others you need), and set

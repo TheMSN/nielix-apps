@@ -7,7 +7,7 @@
 services:
   nielix:
     # Pin a version (for example 0.4.3) if you want to decide when to update. "latest" follows every release.
-    image: ghcr.io/themsn/nielix:0.4.3
+    image: ghcr.io/themsn/nielix:0.4.4
     container_name: nielix
     # Host network lets phones and TV apps find the server by themselves (UDP broadcast, mDNS) and lets DLNA/SSDP work.
     # Ports used on the NAS: 8420/tcp (web and API), 7421/udp (discovery), 7359/udp (Jellyfin-compatible discovery),
